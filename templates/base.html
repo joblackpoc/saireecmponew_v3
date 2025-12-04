@@ -85,6 +85,37 @@
                 height: 300px;
             }
         }
+
+        /* Feature clickable styles */
+        #feature a .feature-thumb {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        #feature a:hover .feature-thumb {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Feature icon styles */
+        .feature-thumb span i.fa {
+            font-size: 28px;
+            line-height: 60px;
+        }
+
+        /* Dashboard dropdown menu styles */
+        .navbar-nav .dropdown-menu {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .navbar-nav .dropdown-menu .dropdown-header {
+            font-weight: bold;
+            color: #f95959;
+            padding: 8px 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
     </style>
 </head>
 <body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
@@ -127,14 +158,77 @@
             <div class="collapse navbar-collapse">
                 <ul class="nav navbar-nav navbar-nav-first">
                     {% block nav_items %}
-                    <li><a href="{% url 'content:landing' %}#top" class="smoothScroll">Home</a></li>
-                    <li><a href="{% url 'content:landing' %}#about" class="smoothScroll">About</a></li>
-                    <li><a href="{% url 'content:landing' %}#team" class="smoothScroll">Team</a></li>
-                    <li><a href="{% url 'content:landing' %}#announcements" class="smoothScroll">Announcements</a></li>
-                    <li><a href="{% url 'content:landing' %}#activities" class="smoothScroll">Activities</a></li>
-                    <li><a href="{% url 'blog:list' %}">Blog</a></li>
-                    <li><a href="{% url 'download:list' %}">Downloads</a></li>
-                    <li><a href="{% url 'content:landing' %}#contact" class="smoothScroll">Contact</a></li>
+                    {% if navbar_menus %}
+                        {% for menu in navbar_menus %}
+                        <li class="{% if menu.children.exists %}dropdown{% endif %}">
+                            {% if menu.children.exists %}
+                                <a href="{{ menu.url }}" class="dropdown-toggle" data-toggle="dropdown">
+                                    {% if menu.icon %}<i class="fa {{ menu.icon }}"></i> {% endif %}
+                                    {{ menu.title }}
+                                    <span class="caret"></span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    {% for child in menu.children.all %}
+                                        {% if child.is_active %}
+                                        <li><a href="{{ child.url }}">
+                                            {% if child.icon %}<i class="fa {{ child.icon }}"></i> {% endif %}
+                                            {{ child.title }}
+                                        </a></li>
+                                        {% endif %}
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <a href="{{ menu.url }}" {% if '#' in menu.url %}class="smoothScroll"{% endif %}>
+                                    {% if menu.icon %}<i class="fa {{ menu.icon }}"></i> {% endif %}
+                                    {{ menu.title }}
+                                </a>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    {% else %}
+                        {# Fallback menu if no navbar menus are configured #}
+                        <li><a href="{% url 'content:landing' %}#top" class="smoothScroll">Home</a></li>
+                        <li><a href="{% url 'content:landing' %}#about" class="smoothScroll">About</a></li>
+                        <li><a href="{% url 'content:landing' %}#team" class="smoothScroll">Team</a></li>
+                        <li><a href="{% url 'content:landing' %}#announcements" class="smoothScroll">Announcements</a></li>
+                        <li><a href="{% url 'content:landing' %}#activities" class="smoothScroll">Activities</a></li>
+                        <li><a href="{% url 'blog:list' %}">Blog</a></li>
+                        <li><a href="{% url 'download:list' %}">Downloads</a></li>
+                        <li><a href="{% url 'content:landing' %}#contact" class="smoothScroll">Contact</a></li>
+                    {% endif %}
+
+                    {# Admin Dashboard Menu - Show for staff/superuser #}
+                    {% if user.is_authenticated and user.is_staff %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <i class="fa fa-dashboard"></i> Dashboard
+                            <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{% url 'accounts:dashboard' %}"><i class="fa fa-home"></i> Main Dashboard</a></li>
+                            <li class="divider"></li>
+                            <li class="dropdown-header">Content Management</li>
+                            <li><a href="{% url 'content:dashboard_site_settings' %}"><i class="fa fa-cog"></i> Site Settings</a></li>
+                            <li><a href="{% url 'content:dashboard_navbar_list' %}"><i class="fa fa-bars"></i> Navbar Menu</a></li>
+                            <li><a href="{% url 'content:dashboard_hero_list' %}"><i class="fa fa-image"></i> Hero Slides</a></li>
+                            <li><a href="{% url 'content:dashboard_feature_list' %}"><i class="fa fa-star"></i> Features</a></li>
+                            <li><a href="{% url 'content:dashboard_about_list' %}"><i class="fa fa-info-circle"></i> About Sections</a></li>
+                            <li><a href="{% url 'content:dashboard_vmv_list' %}"><i class="fa fa-bullseye"></i> Vision/Mission/Values</a></li>
+                            <li><a href="{% url 'content:dashboard_team_list' %}"><i class="fa fa-users"></i> Team Members</a></li>
+                            <li><a href="{% url 'content:dashboard_location_list' %}"><i class="fa fa-map-marker"></i> Locations</a></li>
+                            <li class="divider"></li>
+                            <li class="dropdown-header">News & Updates</li>
+                            <li><a href="{% url 'content:dashboard_announcement_list' %}"><i class="fa fa-bullhorn"></i> Announcements</a></li>
+                            <li><a href="{% url 'content:dashboard_activity_list' %}"><i class="fa fa-calendar"></i> Activities</a></li>
+                            <li><a href="{% url 'blog:dashboard_list' %}"><i class="fa fa-pencil"></i> Blog Posts</a></li>
+                            <li class="divider"></li>
+                            <li class="dropdown-header">Other</li>
+                            <li><a href="{% url 'download:dashboard_list' %}"><i class="fa fa-download"></i> Downloads</a></li>
+                            <li><a href="{% url 'content:dashboard_contact_list' %}"><i class="fa fa-envelope"></i> Contact Messages</a></li>
+                            <li><a href="{% url 'pdfapp:list' %}"><i class="fa fa-file-pdf-o"></i> PDF Converter</a></li>
+                        </ul>
+                    </li>
+                    {% endif %}
                     {% endblock %}
                 </ul>
 

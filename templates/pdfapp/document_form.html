@@ -13,11 +13,8 @@
         <div class="alert alert-info">
             <i class="fa fa-info-circle"></i> Upload a Word (DOCX) or PowerPoint (PPTX) file to convert to PDF and HTML.
         </div>
-        
-        <form method="post" enctype="multipart/form-data">
-            {% csrf_token %}
-            {{ form|crispy }}
-        </form>
+
+        {% crispy form %}
     </div>
 </div>
 {% endblock %}

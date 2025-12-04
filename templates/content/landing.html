@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}{{ site_settings.site_title|default:"SaiReeCMPO - Government Office CMS" }}{% endblock %}
+{% block title %}{{ site_settings.site_title|default:"SaiReeCMPO - รพ.สต.หาดทรายรี" }}{% endblock %}
 
 {% block content %}
 <!-- HOME / HERO -->
@@ -45,11 +45,33 @@
         <div class="row">
             {% for feature in features %}
             <div class="col-md-4 col-sm-4">
+                {% if feature.url %}
+                <a href="{{ feature.url }}" style="text-decoration: none; color: inherit;">
+                    <div class="feature-thumb">
+                        <span>
+                            {% if feature.icon %}
+                            <i class="fa {{ feature.icon }}"></i>
+                            {% else %}
+                            {{ feature.number|default:forloop.counter|stringformat:"02d" }}
+                            {% endif %}
+                        </span>
+                        <h3>{{ feature.title }}</h3>
+                        <p>{{ feature.description }}</p>
+                    </div>
+                </a>
+                {% else %}
                 <div class="feature-thumb">
-                    <span>{{ feature.number|default:forloop.counter|stringformat:"02d" }}</span>
+                    <span>
+                        {% if feature.icon %}
+                        <i class="fa {{ feature.icon }}"></i>
+                        {% else %}
+                        {{ feature.number|default:forloop.counter|stringformat:"02d" }}
+                        {% endif %}
+                    </span>
                     <h3>{{ feature.title }}</h3>
                     <p>{{ feature.description }}</p>
                 </div>
+                {% endif %}
             </div>
             {% empty %}
             <div class="col-md-4 col-sm-4">
@@ -82,21 +104,21 @@
 <section id="about">
     <div class="container">
         <div class="row">
-            <div class="col-md-6 col-sm-12">
+            <div class="col-md-12 col-lg-12 col-sm-12">
                 <div class="about-info">
                     {% for section in about_sections %}
                     <h2>{{ section.title }}</h2>
                     <div>{{ section.content|safe }}</div>
                     {% empty %}
-                    <h2>About Us</h2>
-                    <p>Welcome to our government office website. We are committed to serving our community with excellence and integrity.</p>
+                    <h2>เกี่ยวกับเรา</h2>
+                    <p>ยินดีต้อนรับสู่เว็บไซต์ของสำนักงานของเรา เรามุ่งมั่นที่จะให้บริการชุมชนของเราด้วยความเป็นเลิศและความซื่อสัตย์</p>
                     {% endfor %}
                     
                     {% if vision %}
                     <figure>
                         <span><i class="fa {{ vision.icon|default:'fa-eye' }}"></i></span>
                         <figcaption>
-                            <h3>Vision</h3>
+                            <h3>วิสัยทัศน์</h3>
                             <div>{{ vision.content|safe }}</div>
                         </figcaption>
                     </figure>
@@ -106,7 +128,7 @@
                     <figure>
                         <span><i class="fa {{ mission.icon|default:'fa-bullseye' }}"></i></span>
                         <figcaption>
-                            <h3>Mission</h3>
+                            <h3>พันธกิจ</h3>
                             <div>{{ mission.content|safe }}</div>
                         </figcaption>
                     </figure>
@@ -124,7 +146,7 @@
                 </div>
             </div>
 
-            <div class="col-md-offset-1 col-md-4 col-sm-12">
+            {% comment %} <div class="col-md-offset-1 col-md-4 col-sm-12">
                 <div class="entry-form">
                     <form action="{% url 'accounts:register' %}" method="get">
                         <h2>Join Us Today</h2>
@@ -132,7 +154,7 @@
                         <button class="submit-btn form-control" type="submit">Get Started</button>
                     </form>
                 </div>
-            </div>
+            </div> {% endcomment %}
         </div>
     </div>
 </section>
@@ -143,7 +165,7 @@
         <div class="row">
             <div class="col-md-12 col-sm-12">
                 <div class="section-title">
-                    <h2>Our Team <small>Meet Our Professional Staff</small></h2>
+                    <h2>ทีมงานของเรา <small>พบกับทีมงานมืออาชีพของเรา</small></h2>
                 </div>
             </div>
 
@@ -176,7 +198,7 @@
         <div class="row">
             <div class="col-md-12 col-sm-12">
                 <div class="section-title">
-                    <h2>Announcements <small>Latest News & Updates</small></h2>
+                    <h2>ประกาศ <small>ข่าวสารและอัปเดตล่าสุด</small></h2>
                 </div>
 
                 <div class="owl-carousel owl-theme owl-courses">
@@ -237,7 +259,7 @@
         <div class="row">
             <div class="col-md-12 col-sm-12">
                 <div class="section-title">
-                    <h2>Activities <small>Recent Events & Programs</small></h2>
+                    <h2>กิจกรรม <small>เหตุการณ์และโปรแกรมล่าสุด</small></h2>
                 </div>
 
                 <div class="owl-carousel owl-theme owl-client">
