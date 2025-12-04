@@ -7,7 +7,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="description" content="{{ site_settings.site_description|default:'' }}">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    
+
+    <!-- Favicon -->
+    {% if site_settings.favicon %}
+    <link rel="icon" type="image/x-icon" href="{{ site_settings.favicon.url }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ site_settings.favicon.url }}">
+    {% endif %}
+
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
     <!-- Font Awesome -->
@@ -151,7 +157,10 @@
                     <span class="icon icon-bar"></span>
                 </button>
                 <a href="{% url 'content:landing' %}" class="navbar-brand">
-                    {{ site_settings.site_name|default:"SaiReeCMPO" }}
+                    {% if site_settings.logo %}
+                    <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name }}" style="height: 40px; margin-right: 10px; display: inline-block; vertical-align: middle;">
+                    {% endif %}
+                    <span style="display: inline-block; vertical-align: middle;">{{ site_settings.site_name|default:"SaiReeCMPO" }}</span>
                 </a>
             </div>
 

@@ -25,6 +25,8 @@ class SiteSettingsForm(forms.ModelForm):
             'site_name': forms.TextInput(attrs={'class': 'form-control'}),
             'site_title': forms.TextInput(attrs={'class': 'form-control'}),
             'site_description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
+            'logo': forms.FileInput(attrs={'class': 'form-control'}),
+            'favicon': forms.FileInput(attrs={'class': 'form-control'}),
             'phone': forms.TextInput(attrs={'class': 'form-control'}),
             'email': forms.EmailInput(attrs={'class': 'form-control'}),
             'address': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
@@ -43,6 +45,10 @@ class SiteSettingsForm(forms.ModelForm):
         self.helper.form_method = 'post'
         self.helper.form_enctype = 'multipart/form-data'
         self.helper.add_input(Submit('submit', 'Save Settings', css_class='btn btn-primary'))
+
+        # Add help text for image fields
+        self.fields['logo'].help_text = 'Upload site logo (recommended size: 200x60px, PNG or JPG)'
+        self.fields['favicon'].help_text = 'Upload favicon (recommended size: 32x32px or 16x16px, ICO or PNG)'
 
 
 class NavbarMenuForm(forms.ModelForm):
